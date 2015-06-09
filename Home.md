@@ -23,7 +23,7 @@ Take at look OracleSchemaInfos.
 
 ### Import of a database table
 Import of a CSV file to a database table:
-´´´
+```
 import de.awtools.grooocle.inout.SqlFileImporter
 import de.awtools.grooocle.OraUtils
 
@@ -36,12 +36,12 @@ def loader = new SqlFileImporter(
     columnSeperator: ';'
 )
 loader.load()
-´´´
+```
 The parameter {{{dateFormat}}} is optional. The format string must confirm to the Oracle {{{TO_DATE}}} function.
 
 ### Export of a database table
 Export of a CSV file from a database table:
-´´´
+```
 import de.awtools.grooocle.inout.SqlFileExporter
 import de.awtools.grooocle.OraUtils
 
@@ -53,14 +53,14 @@ def sqlFileExporter = new SqlFileExporter(
     dateFormat: 'yyyyMMdd HH:mm:ss'
 )
 sqlFileExporter.export()
-´´´
+```
 Here the dateFormat option must confirm to the rules of the Java class {{{SimpleDateFormat}}}.
 
 ## Meta data support
 You find an UML overview diagram [http://code.google.com/p/groovy-oracle/wiki/UmlOverviewDiagram here]. But now the examples.
 
 Shows all user tables with prefix 'PREFIX_TABLENAME':
-´´´
+```
 import de.awtools.grooocle.*
 import de.awtools.grooocle.meta.*
 
@@ -70,22 +70,22 @@ def schema = factory.createOracleSchema(sql)
 
 def tableNames = schema.tables.keySet().findAll { it.startsWith('PREFIX_TABLENAME')}
 tableNames.each { println it }
-´´´
+```
 
 Shows the column names of a table:
-´´´
+```
 def table = schema.tables['TABLE_NAME']
 table.columnMetaData.each { println it.columnName }
-´´´
+```
 
 Shows all referenced tables of table 'TABLENAME':
-´´´
+```
 def table = schema.tables.get('TABLENAME')
 table.constraint.foreignKeys.each { println it.referencedTableName }
-´´´
+```
 
 Shows all tables, which have a reference to table 'TABLENAME':
-´´´
+```
 def fks = []
 schema.tables.each { tableName, table -> 
     fks.addAll(table.constraint.foreignKeys.findAll {
@@ -93,10 +93,10 @@ schema.tables.each { tableName, table ->
     })
 }
 fks.each { fk -> print "${fk} -> ${fk.referencedTableName}; " }
-´´´
+```
 
 The new 0.4.0 release supports a little shorter syntax. The first line demonstrates the usage of the new grape annotation of Groovy 1.7.0:
-´´´
+```
 @Grab(group='de.awtools', module='grooocle', version='0.4.0')
 
 import de.awtools.grooocle.*
@@ -113,10 +113,10 @@ def schema = OraUtils.createOracleSchema(sql);
 def table = schema.tables.get('TABLE_NAME') 
 // OLD: table.constraint.foreignKeys.each { println it.referencedTableName }
 table.foreignKeys().each { println it.referencedTableName }
-´´´
+```
 
 Shows the columns of a oracle table:
-´´´
+```
 @Grab(group='de.awtools', module='grooocle', version='0.4.0')
 
 import static de.awtools.grooocle.OraUtils.*
@@ -126,5 +126,5 @@ def schema = createOracleSchema(sql);
 
 def table = schema.tables.get('TABLENAME') 
 table.columnMetaData.each { println it.columnName }
-´´´
+```
 
